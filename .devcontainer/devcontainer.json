@@ -1,0 +1,78 @@
+{
+  "name": "Zen Dot - React Native Expo",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:18-bullseye",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-eslint",
+        "ms-vscode.vscode-json",
+        "formulahendry.auto-rename-tag",
+        "christian-kohler.path-intellisense",
+        "ms-vscode.vscode-react-native",
+        "expo.vscode-expo-tools",
+        "ms-vscode.vscode-npm-script"
+      ],
+      "settings": {
+        "typescript.preferences.includePackageJsonAutoImports": "on",
+        "typescript.suggest.autoImports": true,
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        "eslint.validate": [
+          "javascript",
+          "javascriptreact",
+          "typescript",
+          "typescriptreact"
+        ],
+        "files.associations": {
+          "*.tsx": "typescriptreact"
+        },
+        "emmet.includeLanguages": {
+          "typescript": "html",
+          "typescriptreact": "html"
+        }
+      }
+    }
+  },
+
+  "forwardPorts": [8081, 19000, 19001, 19002, 19006],
+  
+  "portsAttributes": {
+    "8081": {
+      "label": "Metro Bundler",
+      "onAutoForward": "notify"
+    },
+    "19000": {
+      "label": "Expo Dev Tools",
+      "onAutoForward": "notify"
+    },
+    "19001": {
+      "label": "Expo Dev Server",
+      "onAutoForward": "notify"
+    },
+    "19002": {
+      "label": "Expo Dev Server (Tunnel)",
+      "onAutoForward": "notify"
+    },
+    "19006": {
+      "label": "Expo Dev Server (LAN)",
+      "onAutoForward": "notify"
+    }
+  },
+
+  "postCreateCommand": "npm install && npm install -g @expo/cli",
+  
+  "postStartCommand": "echo 'Dev container started! Run \"npm start\" to start the Expo development server.'",
+  
+  "remoteUser": "node"
+} 

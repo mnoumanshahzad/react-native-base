@@ -25,19 +25,19 @@ We will start with the `create-expo-app` defaults and add the following librarie
 
 - **Navigation:** `@react-navigation/native` — Industry-standard navigation for React Native.
 - **Styling:** `nativewind` — Utility-first styling with Tailwind syntax.
-- **Reusable Components:** `@react-native-reusables` — Common UI building blocks.
+- **Reusable Components:** `@react-native-reusables/cli` — Common UI building blocks.
 - **State Management:** `zustand` — Lightweight, scalable state management.
-- **Server State/Data Fetching:** `react-query` — Caching and async data handling.
+- **Server State/Data Fetching:** `@tanstack/react-query` — Caching and async data handling.
 - **Form Handling:** `react-hook-form` — Efficient form state and validation.
 - **Testing:** `jest` — Unit testing framework.
 - **Graphics & Animation:**
   - `react-native-svg` — Scalable vector graphics support.
   - `react-native-reanimated` — High-performance animations.
 - **Media & Assets:**
-  - `expo-assets` — Asset management.
+  - `expo-asset` — Asset management.
   - `expo-av` — Audio/video playback.
 - **Gestures:** `react-native-gesture-handler` — Touch and gesture control.
-- **Game Loop & Entities:** `react-native-game-engine2` — Game logic and entity-component architecture.
+- **Game Loop & Entities:** `react-native-game-engine` — Game logic and entity-component architecture.
 
 ## Consequences
 
