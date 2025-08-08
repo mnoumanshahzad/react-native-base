@@ -1,0 +1,130 @@
+---
+description:
+globs:
+alwaysApply: always
+---
+
+# Purpose
+
+This file defines the coding, documentation, performance, and collaboration standards for this repository, ensuring clarity, consistency, and maintainability.  
+It reflects our ADRs and chosen tech stack.
+
+---
+
+## 1. Project Context & Stack
+
+- **Framework:** React Native via Expo (managed workflow), initialized with `npx create-expo-app`.
+- Start with Expo’s defaults; integrate additional tooling as per ADRs.
+- **Core stack:**
+  - Expo SDK (managed workflow)
+  - `@react-navigation/native`
+  - `nativewind`
+  - `@react-native-reusables`
+  - `zustand`
+  - `react-query`
+  - `react-hook-form`
+  - `jest` + `@testing-library/react-native`
+  - TypeScript (strict mode)
+  - `react-native-svg`
+  - `react-native-reanimated`
+  - `expo-assets`
+  - `expo-av`
+  - `react-native-gesture-handler`
+  - `react-native-game-engine2`
+
+---
+
+## 2. Code Style & Structure
+
+1. **Clean, Readable Code:** Use descriptive names for variables, functions, and components.
+2. **Functional Components Only:** Use hooks (`useState`, `useEffect`, `useRef`, `useMemo`, etc.); no class components.
+3. **Modularity:** Each component should have a single responsibility; break large ones into smaller reusable parts.
+4. **File Organization:** Group related components, hooks, and styles into feature-based directories (e.g., `user-profile`, `game-screen`, `settings`).
+5. **Keep Business Logic Separate:** Move complex logic to hooks or zustand store functions.
+
+---
+
+## 3. Naming Conventions
+
+- **Variables & Functions:** `camelCase` (e.g., `isFetchingData`, `handleUserInput`).
+- **Components:** `PascalCase` (e.g., `UserProfile`, `GameScreen`).
+- **Directories:** `lowercase-hyphenated` (e.g., `user-profile`, `game-screen`).
+- **Constants:** `UPPER_CASE` with underscores.
+
+---
+
+## 4. TypeScript Usage
+
+1. All new code must be written in TypeScript.
+2. No PropTypes — use interfaces or type aliases.
+3. Enable strict mode in `tsconfig.json`.
+4. Ensure API and state definitions are strongly typed.
+5. Use type-safe query keys and responses with `react-query`.
+
+---
+
+## 5. JavaScript & React Patterns
+
+1. Avoid global variables; use zustand for controlled shared state.
+2. Use ES6+ features (arrow functions, destructuring, template literals).
+3. Keep components presentational when possible — move logic out.
+4. For server state, always use `react-query`.
+
+---
+
+## 6. Performance Optimization
+
+1. Use zustand for shared state; local `useState` for UI-only concerns.
+2. Use `React.memo`, `useCallback`, and `useMemo` to reduce re-renders.
+3. Optimize `FlatList` with `removeClippedSubviews`, `maxToRenderPerBatch`, and `windowSize`.
+4. Avoid inline anonymous functions in render methods.
+5. Minimize per-frame computations in game loops.
+
+---
+
+## 7. UI & Styling
+
+1. Use nativewind for utility-first styling; avoid inline `StyleSheet` unless necessary.
+2. Ensure responsive design with Flexbox, percentages, or responsive helpers.
+3. Use `react-native-svg` for vector graphics.
+4. Use `react-native-reanimated` for performant animations.
+5. Handle assets with `expo-assets`; optimize before committing.
+6. Use `expo-av` for audio/video.
+
+---
+
+## 8. Game Development (if applicable)
+
+1. Use `react-native-game-engine2` for entity management and game loops.
+2. Use `matter-js` if physics are required.
+3. Handle gestures via `react-native-gesture-handler`.
+4. Keep update loops efficient and avoid heavy calculations per frame.
+
+---
+
+## 9. Testing
+
+1. Use `jest` with `@testing-library/react-native` for unit and integration tests.
+2. Write tests for all critical logic and gameplay systems.
+3. Aim for at least 80% coverage on core modules.
+4. Use snapshot tests for UI consistency.
+
+---
+
+## 10. Best Practices
+
+1. Follow React Native’s threading model for smooth UI.
+2. Use Expo’s EAS Build & OTA updates for deployment.
+3. Verify all libraries are compatible with the current Expo SDK before adding.
+4. Keep dependencies lean — add only when there is a proven need.
+
+---
+
+## 11. Collaboration & Git
+
+1. **Branching model:**
+   - `main` → production-ready  
+   - Feature branches: `feature/<short-description>`
+2. Follow **Conventional Commits**.
+3. Keep PRs small (mostly ≤ 300 LOC change).
+4. All PRs must pass linting, tests, and build.
